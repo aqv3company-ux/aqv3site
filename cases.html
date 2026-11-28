@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cases | AQV3 Company</title>
+<meta name="description" content="Projetos que a AQV3 Company colocou para rodar: sistema de gestão web e app para a Igreja Batista de Morro Grande e aplicativo de gestão para o Resenha Futebol Clube.">
+<meta property="og:title" content="Cases | AQV3 Company">
+<meta property="og:description" content="Sites, sistemas sob medida e atendimento com IA no WhatsApp para pequenos negócios.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0B1F18">
+<meta property="og:image" content="og-image.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B1F18;
+  --bg-deep:#061410;
+  --surface:#12291F;
+  --line:#21402F;
+  --text:#F3EBD3;
+  --muted:#A3B2A6;
+  --signal:#EBCB7A;
+  --signal-ink:#0B1F18;
+  --copper:#C4741C;
+  --ok:#7FD39B;
+  --radius-lg:22px;
+  --radius-sm:10px;
+  --wrap:1120px;
+  --display:"Cormorant Garamond",Georgia,serif;
+  --body:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.02;margin:0;letter-spacing:-.005em}
+p{margin:0}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;background:var(--signal);color:var(--signal-ink);padding:8px 14px;z-index:10}
+
+/* Topo */
+.top{position:sticky;top:0;z-index:5;background:rgba(11,31,24,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.brand .mark{font:500 1.75rem/1 var(--display);letter-spacing:.04em}
+.brand .mark .g{color:var(--signal)}.brand .mark .c{color:var(--copper)}
+.brand .sub{font:500 1rem var(--display);color:var(--copper)}
+footer .mark{font-family:var(--display)}
+.nav{display:flex;gap:28px;align-items:center}
+.nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+.nav a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:600 1rem var(--body);padding:13px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .15s, background .15s}
+.btn-signal{background:var(--signal);color:var(--signal-ink)}
+.btn-signal:hover{background:#F3D995}
+.btn-ghost{color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--muted)}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:18px;height:18px}
+.nav .btn{padding:9px 16px;font-size:.92rem;color:var(--signal-ink)}
+@media (max-width:760px){.nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:72px 0 96px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 0%,rgba(42,82,64,.55),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(2.9rem,6.6vw,5.2rem);font-weight:600;max-width:12ch}
+.hero .lead{margin-top:24px;font-size:1.2rem;color:var(--muted);max-width:44ch}
+.hero .actions{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .note{margin-top:28px;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.95rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(127,211,154,.18);flex:none}
+
+/* Telefone com conversa */
+.phone{justify-self:center;width:min(360px,100%);background:var(--bg-deep);border:1px solid var(--line);border-radius:34px;padding:14px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
+.phone-head{display:flex;align-items:center;gap:12px;padding:10px 12px 14px;border-bottom:1px solid var(--line)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--copper);color:var(--text);display:grid;place-items:center;font:700 1.1rem var(--display)}
+.phone-head strong{display:block;font-size:.98rem}
+.phone-head span{font-size:.82rem;color:var(--ok)}
+.chat{display:flex;flex-direction:column;gap:10px;padding:18px 6px 8px;min-height:380px}
+.msg{max-width:84%;padding:10px 14px;border-radius:16px;font-size:.93rem;line-height:1.45}
+.msg.in{align-self:flex-start;background:var(--surface);border-bottom-left-radius:4px}
+.msg.out{align-self:flex-end;background:#1E3D2F;border-bottom-right-radius:4px}
+.msg time{display:block;margin-top:4px;font-size:.72rem;color:var(--muted);text-align:right}
+.msg.bot{border-left:3px solid var(--copper)}
+.typing{align-self:flex-start;background:var(--surface);border-radius:16px;padding:12px 16px;display:flex;gap:5px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1.1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.js .chat .msg,.js .chat .typing{display:none}
+.js .chat .show{display:block}
+.js .chat .typing.show{display:flex}
+.chat .show{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.caption{margin-top:14px;text-align:center;color:var(--muted);font-size:.85rem}
+
+@media (max-width:900px){
+  .hero{padding:48px 0 72px}
+  .hero .wrap{grid-template-columns:1fr;gap:48px}
+}
+
+/* Seções */
+section{padding:96px 0}
+.sec-head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:56px}
+.sec-head h2{font-size:clamp(2.3rem,4.4vw,3.4rem)}
+.sec-head p{color:var(--muted);max-width:46ch}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr;margin-bottom:40px}section{padding:72px 0}}
+
+/* Serviços */
+.services{border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:72px 1fr 1.1fr;gap:32px;padding:36px 0;border-bottom:1px solid var(--line);align-items:start}
+.svc .ico{width:56px;height:56px;border-radius:16px;background:var(--surface);display:grid;place-items:center;color:var(--copper)}
+.svc .ico svg{width:28px;height:28px}
+.svc h3{font-size:1.95rem}
+.svc .for{margin-top:8px;color:var(--muted);font-size:.95rem}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.svc li{position:relative;padding-left:22px;color:#D5D9C8}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--copper)}
+@media (max-width:760px){.svc{grid-template-columns:1fr;gap:16px;padding:28px 0}}
+
+/* Exemplos */
+.work{background:var(--bg-deep)}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.case{background:var(--surface);border-radius:var(--radius-lg);padding:28px;display:flex;flex-direction:column;gap:14px}
+.case .tag{align-self:flex-start;font-size:.82rem;font-weight:600;color:#E39A4A;background:rgba(196,116,28,.16);padding:4px 10px;border-radius:999px}
+.case h3{font-size:1.6rem;line-height:1.1}
+.case p{color:var(--muted);font-size:.98rem}
+.case .result{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:.95rem}
+.case .result strong{color:var(--text)}
+@media (max-width:900px){.cases{grid-template-columns:1fr}}
+
+/* Processo */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s}
+.step{padding:0 24px 0 0;position:relative}
+.step .n{font:600 3.6rem/1 var(--display);color:var(--copper);margin-bottom:18px}
+.step h3{font-size:1.55rem;margin-bottom:8px}
+.step p{color:var(--muted);font-size:.98rem}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:40px 24px}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* Perguntas */
+.faq{max-width:800px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 0;font:600 1.15rem var(--body);display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:500 1.6rem/1 var(--display);color:var(--copper);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--muted);max-width:62ch}
+
+/* Contato */
+.contact{padding:0 0 96px}
+.contact-box{background:var(--signal);color:var(--signal-ink);border-radius:28px;padding:64px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.contact-box h2{font-size:clamp(2.3rem,4.8vw,3.6rem);font-weight:700}
+.contact-box p{margin-top:16px;font-size:1.1rem;max-width:40ch}
+.contact-links{display:grid;gap:12px}
+.contact-links a{display:flex;align-items:center;gap:14px;text-decoration:none;background:var(--signal-ink);color:var(--text);padding:16px 20px;border-radius:16px;font-weight:600}
+.contact-links a:hover{background:#163428}
+.contact-links svg{width:22px;height:22px;flex:none}
+.contact-links small{display:block;font-weight:400;opacity:.75;font-size:.85rem}
+@media (max-width:760px){.contact-box{grid-template-columns:1fr;padding:36px 24px;border-radius:22px}}
+
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+.more{color:var(--signal);font-weight:600;text-underline-offset:3px}
+
+/* ===== Página de cases ===== */
+.nav a[aria-current="page"]{color:var(--text)}
+.c-hero{padding:72px 0 40px}
+.c-hero h1{font-size:clamp(2.8rem,6vw,4.6rem);max-width:17ch}
+.c-hero p{margin-top:20px;color:var(--muted);font-size:1.15rem;max-width:52ch}
+.c-index{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.c-index a{text-decoration:none;border:1px solid var(--line);padding:10px 18px;border-radius:999px;font-weight:600;font-size:.95rem}
+.c-index a:hover{border-color:var(--copper)}
+.case-full{padding:72px 0;border-top:1px solid var(--line)}
+.cf-head{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end;margin-bottom:48px}
+.cf-kind{color:#E39A4A;font-weight:600;font-size:.95rem}
+.cf-head h2{font-size:clamp(2.4rem,5vw,3.8rem);margin-top:10px}
+.cf-head .lead{color:var(--muted);font-size:1.1rem;max-width:46ch}
+.cf-body{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cf-body h3{font-size:1.7rem;margin-bottom:14px}
+.cf-body p{color:#D5D9C8}
+.cf-body p+p{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:40px 0 0}
+.stat{background:var(--surface);border-radius:18px;padding:22px}
+.stat b{display:block;font:600 2.6rem/1 var(--display);color:var(--signal)}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:.93rem}
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mod{background:var(--surface);border-radius:16px;padding:18px 20px}
+.mod strong{display:block;font-size:1.02rem}
+.mod span{display:block;margin-top:4px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.checks li{position:relative;padding-left:22px;color:#D5D9C8}
+.checks li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--copper)}
+.quote{margin:40px 0 0;padding:28px 32px;border-left:3px solid var(--copper);background:var(--surface);border-radius:0 18px 18px 0}
+.quote p{font:500 1.5rem/1.35 var(--display);color:var(--text)}
+.quote cite{display:block;margin-top:12px;font-style:normal;color:var(--muted);font-size:.95rem}
+/* tela do app (ilustração com o menu real do sistema) */
+.screen{background:var(--bg-deep);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.screen-bar{display:flex;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.screen-bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.screen-in{display:grid;grid-template-columns:170px 1fr;min-height:300px}
+.screen-menu{border-right:1px solid var(--line);padding:16px 12px;display:grid;gap:4px;align-content:start;font-size:.86rem}
+.screen-menu span{padding:7px 10px;border-radius:8px;color:var(--muted)}
+.screen-menu span.on{background:var(--surface);color:var(--text)}
+.screen-main{padding:18px;display:grid;gap:12px;align-content:start}
+.sm-card{background:var(--surface);border-radius:12px;padding:12px 14px;font-size:.86rem}
+.sm-card b{display:block;color:var(--signal);font-weight:600;margin-bottom:2px}
+.sm-card small{color:var(--muted)}
+.cta-band{padding:24px 0 96px}
+@media (max-width:900px){
+  .cf-head,.cf-body{grid-template-columns:1fr;gap:28px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .mods{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .screen-in{grid-template-columns:1fr}
+  .screen-menu{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}
+  .quote{padding:22px}
+}
+
+/* galeria de telas reais */
+.gal-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:56px 0 18px;flex-wrap:wrap}
+.gal-head h3{font-size:1.7rem}
+.gal-head p{color:var(--muted);font-size:.92rem}
+.gallery{display:flex;gap:22px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.gallery::-webkit-scrollbar{height:8px}.gallery::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
+.shot{flex:0 0 228px;margin:0;scroll-snap-align:start}
+.phone-frame{background:#030a07;border:1px solid var(--line);border-radius:30px;padding:9px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.phone-frame img{display:block;width:100%;height:auto;border-radius:22px;aspect-ratio:390/600;object-fit:cover;background:var(--surface)}
+.shot figcaption{margin-top:12px;font-size:.92rem;color:var(--muted);line-height:1.45}
+.shot figcaption strong{display:block;color:var(--text);font-size:.98rem;margin-bottom:2px}
+.gal-note{margin-top:4px;font-size:.85rem;color:var(--muted)}
+@media (max-width:560px){.shot{flex-basis:200px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="AQV3 Company, início">
+      <span class="mark"><span class="g">A</span><span class="c">Q</span><span class="g">V</span><span class="c">3</span></span><span class="sub">Company</span>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="index.html#servicos">Serviços</a>
+      <a href="cases.html" aria-current="page">Cases</a>
+      <a href="index.html#como-funciona">Como funciona</a>
+      <a class="btn btn-signal js-wa" href="#contato">Falar no WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="c-hero">
+    <div class="wrap">
+      <h1>Clientes que já estão usando o que construímos.</h1>
+      <p>Cada projeto começou com uma conversa sobre a rotina do cliente. Veja o que entregamos e como funciona no dia a dia.</p>
+      <nav class="c-index" aria-label="Cases nesta página">
+        <a href="#igreja">Igreja Batista de Morro Grande</a>
+        <a href="#resenha">Resenha Futebol Clube</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== CASE 1: IGREJA ===================== -->
+  <article class="case-full" id="igreja">
+    <div class="wrap">
+      <div class="cf-head">
+        <div>
+          <p class="cf-kind">Sistema de gestão web + app instalável (PWA)</p>
+          <h2>Igreja Batista de Morro Grande</h2>
+        </div>
+        <p class="lead">Um sistema único para a secretaria, a tesouraria, os líderes de ministério e os membros, que funciona no computador e se instala no celular como um aplicativo.</p>
+      </div>
+
+      <div class="cf-body">
+        <div>
+          <h3>O que entregamos</h3>
+          <p>Cada pessoa entra com o próprio login e vê só o que o seu papel permite. O pastor vê tudo; a secretaria cuida de membros e cadastros; o tesoureiro cuida das finanças; o membro vê a agenda, as próprias escalas, os avisos e a Bíblia.</p>
+          <p>O sistema avisa por notificação no celular quando alguém é escalado, quando sai um aviso para a igreja e quando o pastor publica uma mensagem. Ele também abre sem internet.</p>
+          <ul class="checks" style="margin-top:22px">
+            <li>Convite personalizado pelo WhatsApp, com link individual para cada membro</li>
+            <li>Dados da tesouraria protegidos no servidor, não só escondidos na tela</li>
+            <li>Área Kids e Adolescentes com responsáveis, alergias e autorização de imagem (LGPD)</li>
+            <li>Relatórios em PDF, financeiro e eclesiástico, prontos para enviar à matriz</li>
+          </ul>
+        </div>
+
+        <div class="screen" role="img" aria-label="Ilustração do sistema da igreja: menu com Pessoas, Ministérios, Agenda e cultos, Palavra e avisos, Finanças e Minha conta, e cartões com escala da semana, aviso e versículo do dia.">
+          <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="screen-in" aria-hidden="true">
+            <div class="screen-menu">
+              <span class="on">Início</span>
+              <span>Pessoas</span>
+              <span>Ministérios</span>
+              <span>Agenda e cultos</span>
+              <span>Palavra e avisos</span>
+              <span>Finanças</span>
+              <span>Mídia</span>
+              <span>Minha conta</span>
+            </div>
+            <div class="screen-main">
+              <div class="sm-card"><b>Você foi escalado(a)</b>Louvor · Domingo, 18h<br><small>Confirmar ou pedir troca</small></div>
+              <div class="sm-card"><b>Palavra do pastor</b>Mensagem em áudio · 3 min</div>
+              <div class="sm-card"><b>Versículo do dia</b>Salmos 23:1</div>
+              <div class="sm-card"><b>Estoque</b>2 itens acabando<br><small>Copiar lista de compras para o WhatsApp</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="gal-head"><h3>O sistema por dentro</h3><p>Arraste para o lado</p></div>
+      <div class="gallery" tabindex="0" aria-label="O sistema por dentro">
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/igreja-inicio.jpg" alt="Tela inicial do sistema da igreja com cartões de membros ativos, visitantes, média de público e saldo geral" loading="lazy" width="390" height="600"></div><figcaption><strong>Início</strong>Resumo da igreja: membros, visitantes, público e saldo.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/igreja-escalas-cel.jpg" alt="Tela de escalas de voluntários com filtros por ministério e situação" loading="lazy" width="390" height="600"></div><figcaption><strong>Escalas</strong>Quem é escalado recebe aviso no celular e confirma pelo app.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/igreja-agenda.jpg" alt="Calendário do mês com cultos e eventos marcados" loading="lazy" width="390" height="600"></div><figcaption><strong>Agenda</strong>Cultos, reuniões, ensaios e eventos no calendário do mês.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/igreja-tesouraria.jpg" alt="Tela da tesouraria com entradas, saídas, resultado do mês e lista de lançamentos" loading="lazy" width="390" height="600"></div><figcaption><strong>Tesouraria</strong>Entradas, saídas e saldo, com cada lançamento detalhado.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/igreja-estoque.jpg" alt="Tela de estoque com itens cadastrados, acabando e em falta" loading="lazy" width="390" height="600"></div><figcaption><strong>Estoque</strong>Mostra o que está acabando e monta a lista de compras.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/igreja-versiculo.jpg" alt="Arte do versículo do dia gerada pelo sistema" loading="lazy" width="390" height="600"></div><figcaption><strong>Versículo do dia</strong>Arte pronta para postar no status ou nas redes.</figcaption></figure>
+      </div>
+      <p class="gal-note">Telas reais do sistema em uso. Nomes, descrições e valores foram trocados por dados fictícios para proteger a igreja e os membros.</p>
+
+      <div class="stats">
+        <div class="stat"><b>7</b><span>versões entregues, cada uma com melhorias pedidas pela própria igreja</span></div>
+        <div class="stat"><b>15+</b><span>módulos: membros, escalas, agenda, tesouraria, estoque, mídia, Bíblia e mais</span></div>
+        <div class="stat"><b>Estoque</b><span>gestão dos materiais da igreja, com aviso do que está acabando e lista de compras pronta</span></div>
+      </div>
+
+      <h3 style="font-size:1.7rem;margin:56px 0 18px">Principais módulos</h3>
+      <div class="mods">
+        <div class="mod"><strong>Membros e visitantes</strong><span>Cadastro aberto pelo próprio app, com aprovação da secretaria e acompanhamento de membros afastados.</span></div>
+        <div class="mod"><strong>Escalas e agenda</strong><span>Escalas por ministério com confirmação e pedido de troca, agenda de cultos e eventos com cartaz.</span></div>
+        <div class="mod"><strong>Palavra e avisos</strong><span>Mural, versículos programados para a semana, mensagens do pastor em texto ou áudio e pedidos de oração.</span></div>
+        <div class="mod"><strong>Tesouraria</strong><span>Contas, transferências entre contas, saldo geral, fornecedores com CNPJ e comprovantes.</span></div>
+        <div class="mod"><strong>Estoque</strong><span>Itens com quantidade mínima, aviso de "acabando" e lista de compras pronta para o WhatsApp.</span></div>
+        <div class="mod"><strong>Mídia e Bíblia</strong><span>Vídeos, álbuns de fotos e documentários, e a Bíblia completa para ler mesmo sem internet.</span></div>
+      </div>
+
+      <!-- DEPOIMENTO: quando tiver a frase do pastor, apague esta linha de comentário e a linha de fechamento logo abaixo do bloco, e troque o texto.
+      <blockquote class="quote">
+        <p>"Frase do pastor sobre o sistema."</p>
+        <cite>Nome do pastor, Igreja Batista de Morro Grande</cite>
+      </blockquote>
+      -->
+    </div>
+  </article>
+
+  <!-- ===================== CASE 2: RESENHA ===================== -->
+  <article class="case-full" id="resenha">
+    <div class="wrap">
+      <div class="cf-head">
+        <div>
+          <p class="cf-kind">Aplicativo de gestão</p>
+          <h2>Resenha Futebol Clube</h2>
+        </div>
+        <p class="lead">O aplicativo oficial do clube: uma vitrine para a torcida e uma área de gestão para a diretoria, com a cara e as cores do Resenha.</p>
+      </div>
+
+      <div class="cf-body">
+        <div>
+          <h3>O que entregamos</h3>
+          <p>Qualquer torcedor abre o app e acompanha o clube: próximo jogo, resultados, artilharia, elenco e a história do time. A diretoria entra com login para cadastrar jogos, gols e jogadores, e tudo aparece na hora para a torcida.</p>
+          <ul class="checks" style="margin-top:22px">
+            <li>Próximo jogo em destaque, resultados e artilharia atualizados a cada partida</li>
+            <li>Elenco organizado por posição</li>
+            <li>História, títulos e fundação do clube</li>
+            <li>Programa de sócio-torcedor com carteirinha digital</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Feito para a identidade do clube</h3>
+          <p>Escudo, mascote e cores do Resenha em todas as telas. O app funciona no navegador do celular e do computador, sem precisar baixar nada na loja.</p>
+        </div>
+      </div>
+
+      <div class="gal-head"><h3>O app por dentro</h3><p>Arraste para o lado</p></div>
+      <div class="gallery" tabindex="0" aria-label="O app por dentro">
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/resenha-inicio.jpg" alt="Tela inicial do app do Resenha FC com escudo e destaque do próximo jogo" loading="lazy" width="390" height="600"></div><figcaption><strong>Início</strong>Escudo, próximo jogo, resultados e artilharia.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/resenha-elenco.jpg" alt="Tela do elenco com jogadores separados por posição" loading="lazy" width="390" height="600"></div><figcaption><strong>Elenco</strong>Jogadores organizados por posição.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/resenha-historia.jpg" alt="Tela com a história do clube e a arte do mascote" loading="lazy" width="390" height="600"></div><figcaption><strong>Nossa história</strong>A história e o mascote do clube.</figcaption></figure>
+        <figure class="shot"><div class="phone-frame"><img src="img/cases/resenha-socio.jpg" alt="Tela de títulos e do programa de sócio-torcedor" loading="lazy" width="390" height="600"></div><figcaption><strong>Sócio-torcedor</strong>Contribuição mensal com carteirinha digital.</figcaption></figure>
+      </div>
+      <p class="gal-note">Telas reais do app. Os nomes dos jogadores foram trocados por nomes fictícios.</p>
+
+    </div>
+  </article>
+
+  <section class="contact cta-band" id="contato">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Quer um projeto assim para o seu negócio?</h2>
+          <p>Conte como funciona a sua rotina hoje. A gente responde com uma ideia e um orçamento, sem compromisso.</p>
+        </div>
+        <div class="contact-links">
+          <a class="js-wa" href="#contato">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
+            <span>WhatsApp<small class="js-wa-label">(22) 99999-9999</small></span>
+          </a>
+          <a class="js-ig" href="#contato" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+            <span>Instagram<small class="js-ig-label">@aqv3company</small></span>
+          </a>
+          <a class="js-mail" href="#contato">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>E-mail<small class="js-mail-label">contato@aqv3.com.br</small></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="ano">2026</span> AQV3 Company</span>
+    <span>Sites, sistemas e atendimento com IA</span>
+  </div>
+</footer>
+
+<script>
+/* ===== EDITE AQUI os seus contatos ===== */
+const CONTATO = {
+  whatsapp: "5522997393054",           // DDI + DDD + número, só dígitos
+  whatsappTexto: "(22) 997393054",    // como aparece no site
+  mensagem: "Olá! Vim pelo site da AQV3 Company e quero um orçamento.",
+  instagram: "aqv3.company",            // sem @
+  email: ""
+};
+/* ======================================= */
+
+document.documentElement.classList.add("js");
+const wa = "https://wa.me/" + CONTATO.whatsapp + "?text=" + encodeURIComponent(CONTATO.mensagem);
+document.querySelectorAll(".js-wa").forEach(a => { a.href = wa; a.target = "_blank"; a.rel = "noopener"; });
+document.querySelectorAll(".js-wa-label").forEach(e => e.textContent = CONTATO.whatsappTexto);
+document.querySelectorAll(".js-ig").forEach(a => a.href = "https://instagram.com/" + CONTATO.instagram);
+document.querySelectorAll(".js-ig-label").forEach(e => e.textContent = "@" + CONTATO.instagram);
+document.querySelectorAll(".js-mail").forEach(a => { if (!CONTATO.email) { a.remove(); return; } a.href = "mailto:" + CONTATO.email; });
+document.querySelectorAll(".js-mail-label").forEach(e => e.textContent = CONTATO.email);
+document.getElementById("ano").textContent = new Date().getFullYear();
+
+const top_ = document.getElementById("top");
+addEventListener("scroll", () => top_.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+/* Conversa do celular: aparece uma vez, em sequência */
+(function () {
+  const items = [...document.querySelectorAll("#chat > *")];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { items.filter(i => !i.classList.contains("typing")).forEach(i => i.classList.add("show")); return; }
+  let t = 500;
+  items.forEach((el, i) => {
+    const isTyping = el.classList.contains("typing");
+    setTimeout(() => {
+      if (i > 0 && items[i - 1].classList.contains("typing")) items[i - 1].classList.remove("show");
+      el.classList.add("show");
+    }, t);
+    t += isTyping ? 1300 : (el.classList.contains("out") ? 1100 : 1400);
+  });
+})();
+</script>
+</body>
+</html>

@@ -171,6 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   *{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+.more{color:var(--signal);font-weight:600;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -183,7 +184,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#servicos">Serviços</a>
-      <a href="#exemplos">Exemplos</a>
+      <a href="cases.html">Cases</a>
       <a href="#como-funciona">Como funciona</a>
       <a class="btn btn-signal js-wa" href="#contato">Falar no WhatsApp</a>
     </nav>
@@ -298,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div class="sec-head">
         <h2>Coisas que já colocamos para rodar</h2>
-        <p>Projetos reais, feitos para resolver um problema específico de quem usa no dia a dia.</p>
+        <p>Projetos reais, feitos para resolver um problema específico de quem usa no dia a dia. <a href="cases.html" class="more">Ver os cases de clientes</a></p>
       </div>
       <div class="cases">
         <article class="case">
@@ -412,7 +413,7 @@ document.querySelectorAll(".js-wa").forEach(a => { a.href = wa; a.target = "_bla
 document.querySelectorAll(".js-wa-label").forEach(e => e.textContent = CONTATO.whatsappTexto);
 document.querySelectorAll(".js-ig").forEach(a => a.href = "https://instagram.com/" + CONTATO.instagram);
 document.querySelectorAll(".js-ig-label").forEach(e => e.textContent = "@" + CONTATO.instagram);
-document.querySelectorAll(".js-mail").forEach(a => a.href = "mailto:" + CONTATO.email);
+document.querySelectorAll(".js-mail").forEach(a => { if (!CONTATO.email) { a.remove(); return; } a.href = "mailto:" + CONTATO.email; });
 document.querySelectorAll(".js-mail-label").forEach(e => e.textContent = CONTATO.email);
 document.getElementById("ano").textContent = new Date().getFullYear();
 
