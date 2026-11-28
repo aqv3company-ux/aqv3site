@@ -172,6 +172,43 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   html{scroll-behavior:auto}
 }
 .more{color:var(--signal);font-weight:600;text-underline-offset:3px}
+
+/* Produtos próprios */
+.products{padding-top:24px}
+.prod-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.prod{position:relative;border-radius:26px;padding:36px;display:flex;flex-direction:column;gap:14px;overflow:hidden;border:1px solid var(--line)}
+.prod::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9}
+.prod>*{position:relative}
+.prod-theo{background:#0E2A20}
+.prod-theo::before{background:radial-gradient(ellipse 80% 70% at 100% 0%,rgba(15,138,95,.45),transparent 65%)}
+.prod-vectos{background:#14231C}
+.prod-vectos::before{background:radial-gradient(ellipse 80% 70% at 100% 0%,rgba(196,116,28,.35),transparent 65%)}
+.prod-kind{color:var(--muted);font-weight:600;font-size:.92rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.soon{color:var(--signal-ink);background:var(--signal);font-size:.78rem;padding:3px 10px;border-radius:999px}
+.prod h3{font-size:clamp(2.4rem,4.5vw,3.3rem)}
+.prod-tag{font:500 1.3rem/1.3 var(--display);color:var(--text)}
+.prod ul{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:9px}
+.prod li{position:relative;padding-left:22px;color:#D5D9C8}
+.prod li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:2px;background:var(--copper)}
+.prod-theo li::before{background:#2FBF85}
+.prod-btn{margin-top:auto;align-self:flex-start;background:var(--text);color:var(--bg)}
+.prod-btn:hover{background:#fff}
+.prod-btn svg{width:16px;height:16px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lead a{color:var(--signal);text-underline-offset:3px}
+/* Prévia dos cases */
+.case-prev{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.cp{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:center;text-decoration:none;background:var(--surface);border-radius:var(--radius-lg);padding:22px;border:1px solid transparent;transition:border-color .2s}
+.cp:hover{border-color:var(--copper)}
+.cp-shot{background:#030a07;border-radius:20px;padding:6px;border:1px solid var(--line)}
+.cp-shot img{display:block;width:100%;height:auto;border-radius:15px}
+.cp-txt{display:flex;flex-direction:column;gap:10px}
+.cp .tag{align-self:flex-start;font-size:.82rem;font-weight:600;color:#E39A4A;background:rgba(196,116,28,.16);padding:4px 10px;border-radius:999px}
+.cp h3{font-size:1.6rem;line-height:1.1}
+.cp p{color:var(--muted);font-size:.97rem}
+.cp-go{color:var(--signal);font-weight:600;font-size:.95rem}
+@media (max-width:900px){.prod-grid,.case-prev{grid-template-columns:1fr}}
+@media (max-width:520px){.prod{padding:28px 22px}.cp{grid-template-columns:110px 1fr;gap:16px;padding:16px}}
 </style>
 </head>
 <body>
@@ -184,8 +221,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     </a>
     <nav class="nav" aria-label="Principal">
       <a href="#servicos">Serviços</a>
+      <a href="#produtos">Produtos</a>
       <a href="cases.html">Cases</a>
-      <a href="#como-funciona">Como funciona</a>
+      <a href="#contato">Contato</a>
       <a class="btn btn-signal js-wa" href="#contato">Falar no WhatsApp</a>
     </nav>
   </div>
@@ -196,7 +234,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     <div class="wrap">
       <div>
         <h1>Seu negócio atendendo, vendendo e se organizando melhor.</h1>
-        <p class="lead">Criamos sites, sistemas de gestão e atendentes de IA no WhatsApp para lojas, academias e pequenas empresas. Você fala com quem constrói, do primeiro rascunho ao suporte.</p>
+        <p class="lead">Criamos sites, sistemas de gestão e atendentes de IA no WhatsApp sob medida para empresas, igrejas e clubes. E desenvolvemos produtos próprios, como o <a href="#produtos">Theo Finance e a Vectos</a>. Você fala com quem constrói, do primeiro rascunho ao suporte.</p>
         <div class="actions">
           <a class="btn btn-signal js-wa" href="#contato">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3Z"/></svg>
@@ -224,6 +262,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
           </div>
         </div>
         <p class="caption">Atendente de IA respondendo fora do horário da loja.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="products" id="produtos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Nossos produtos</h2>
+        <p>Além dos projetos sob medida, a AQV3 cria e mantém produtos próprios. Cada um tem o seu site.</p>
+      </div>
+      <div class="prod-grid">
+        <article class="prod prod-theo">
+          <p class="prod-kind">Finanças pessoais e da empresa</p>
+          <h3>Theo Finance</h3>
+          <p class="prod-tag">Seu dinheiro organizado.</p>
+          <ul>
+            <li>Controle de gastos e orçamento do mês</li>
+            <li>Cartões, metas e investimentos num só lugar</li>
+            <li>Theo Empresas: contas PJ e PF separadas</li>
+          </ul>
+          <a class="btn prod-btn" href="https://theofinance.com.br" target="_blank" rel="noopener">Conhecer o Theo Finance
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <span class="sr">(abre em nova aba)</span></a>
+        </article>
+        <article class="prod prod-vectos">
+          <p class="prod-kind">Rastreamento de frotas <span class="soon">Lançamento em breve</span></p>
+          <h3>Vectos</h3>
+          <p class="prod-tag">Saiba onde cada veículo da sua frota está, agora.</p>
+          <ul>
+            <li>Localização em tempo real, com velocidade e último sinal</li>
+            <li>Cercas virtuais, alertas de velocidade e histórico de rotas</li>
+            <li>Assistência veicular opcional: guincho, pneu, bateria e mais</li>
+          </ul>
+          <a class="btn prod-btn" href="https://vectosfleettranking.vercel.app" target="_blank" rel="noopener">Conhecer a Vectos
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+            <span class="sr">(abre em nova aba)</span></a>
+        </article>
       </div>
     </div>
   </section>
@@ -285,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
             <p class="for">Para operações com veículos, filas, entregas ou tarefas que se repetem todo dia.</p>
           </div>
           <ul>
-            <li>Rastreamento de frota por GPS</li>
+            <li>Rastreamento de frota por GPS com a <a href="#produtos" class="more">Vectos</a></li>
             <li>Senha digital e fila organizada no lugar do papel</li>
             <li>Integração entre os aplicativos que você já usa</li>
             <li>Avisos automáticos por WhatsApp e e-mail</li>
@@ -298,28 +374,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <section class="work" id="exemplos">
     <div class="wrap">
       <div class="sec-head">
-        <h2>Coisas que já colocamos para rodar</h2>
-        <p>Projetos reais, feitos para resolver um problema específico de quem usa no dia a dia. <a href="cases.html" class="more">Ver os cases de clientes</a></p>
+        <h2>Clientes com sistema no ar</h2>
+        <p>Projetos reais, em uso todos os dias. <a href="cases.html" class="more">Ver todos os cases</a></p>
       </div>
-      <div class="cases">
-        <article class="case">
-          <span class="tag">Sistema de gestão</span>
-          <h3>Painel de gestão para uma empresa com várias frentes</h3>
-          <p>Financeiro, suprimentos, contratos e documentos separados por área, com acesso por login e permissões para cada pessoa.</p>
-          <p class="result"><strong>Antes:</strong> planilhas soltas. <strong>Agora:</strong> tudo num só lugar.</p>
-        </article>
-        <article class="case">
-          <span class="tag">Automação</span>
-          <h3>Senha digital para fila de caminhões</h3>
-          <p>O motorista recebe a senha no celular, a portaria chama pela tela e a logística acompanha a fila em tempo real.</p>
-          <p class="result"><strong>Antes:</strong> senha de papel. <strong>Agora:</strong> fila visível para todos.</p>
-        </article>
-        <article class="case">
-          <span class="tag">Rastreamento</span>
-          <h3>Rastreamento de frota por GPS</h3>
-          <p>Localização dos veículos, histórico de trajetos e alertas, em parceria com empresa de rastreamento.</p>
-          <p class="result"><strong>Resultado:</strong> o dono sabe onde cada veículo está, a qualquer hora.</p>
-        </article>
+      <div class="case-prev">
+        <a class="cp" href="cases.html#igreja">
+          <div class="cp-shot"><img src="img/cases/igreja-inicio.jpg" alt="Tela inicial do sistema da Igreja Batista de Morro Grande" loading="lazy" width="390" height="600"></div>
+          <div class="cp-txt">
+            <span class="tag">Sistema web + app instalável</span>
+            <h3>Igreja Batista de Morro Grande</h3>
+            <p>Membros, escalas, agenda, tesouraria, estoque e Bíblia num só sistema, com notificação no celular.</p>
+            <span class="cp-go">Ver o case</span>
+          </div>
+        </a>
+        <a class="cp" href="cases.html#resenha">
+          <div class="cp-shot"><img src="img/cases/resenha-inicio.jpg" alt="Tela inicial do app do Resenha Futebol Clube" loading="lazy" width="390" height="600"></div>
+          <div class="cp-txt">
+            <span class="tag">Aplicativo de gestão</span>
+            <h3>Resenha Futebol Clube</h3>
+            <p>App oficial do clube: jogos, resultados, artilharia, elenco e programa de sócio-torcedor.</p>
+            <span class="cp-go">Ver o case</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
